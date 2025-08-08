@@ -1,0 +1,48 @@
+// index.html
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تبر — تبرع بتحديد موقع</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>تبر — تبرع بتحديد الموقع</h1>
+      <p class="lead">اختر موقعك على الخريطة أو استخدم زر تحديد الموقع ثم املأ معلومات التبرع. هذه الصفحة فقط للعرض والاختبار (فرونت إند).</p>
+      <div id="map"></div>
+      <div class="map-buttons">
+        <button id="locateBtn" type="button">تحديد موقعي</button>
+        <button id="resetBtn" type="button" class="secondary">إعادة وضع العلامة</button>
+      </div>
+    </div>
+    <div class="card">
+      <form id="donationForm">
+        <label>الاسم (اختياري)</label>
+        <input type="text" id="name" placeholder="اسم المتبرع" />
+        <label>المبلغ (USD)</label>
+        <input type="number" id="amount" min="1" placeholder="مثال: 10" required />
+        <label>السبب</label>
+        <select id="cause">
+          <option value="food">مساعدات غذائية</option>
+          <option value="medical">دعم طبي</option>
+          <option value="shelter">مأوى</option>
+          <option value="other">عام</option>
+        </select>
+        <label>ملاحظة</label>
+        <textarea id="note" rows="3" placeholder="ملاحظة قصيرة (اختياري)"></textarea>
+        <div class="small">الموقع المحدد:</div>
+        <div class="coords" id="coords">لم يتم التحديد بعد</div>
+        <button id="donateBtn" type="submit">تبرع الآن</button>
+        <div class="small">هذه نسخة تجريبية — عملية التبرع غير مرتبطة بخادم حقيقي.</div>
+      </form>
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
